@@ -296,7 +296,7 @@ function clientConfig(id: string, entry: string, extraPlugins: ReadonlyArray<Non
       // /packages/<group>/<package>/src directories; sourcesContent keeps them usable
       // without exposing that tree as an HTTP route.
       sourcemapPathTransform: browserSourcePath,
-      banner: `window.__ModuleLoader__.load({ id: ${JSON.stringify(id)}, factory: (require) => {`,
+      banner: `{ window.__ModuleLoader__.load({ id: ${JSON.stringify(id)}, factory: (require) => {`,
       footer: (chunk) => {
         if (!chunk.isEntry) return ''
         const chunkModuleIds = new Set(chunk.moduleIds.length > 0 ? chunk.moduleIds : Object.keys(chunk.modules ?? {}))
@@ -305,13 +305,13 @@ function clientConfig(id: string, entry: string, extraPlugins: ReadonlyArray<Non
           if (chunkModuleIds.has(virtualId)) collected.push(entry)
         }
         collected.sort((a, b) => (a.fileId < b.fileId ? -1 : a.fileId > b.fileId ? 1 : 0))
-        if (collected.length === 0) return 'return module.exports; } });'
+        if (collected.length === 0) return 'return module.exports; } }); }'
         const entries = collected
           .map(({ fileId, css }) => `${JSON.stringify(fileId)}: { text: () => ${JSON.stringify(css)} }`)
           .join(', ')
-        return `return module.exports; }, meta: () => ({ stylesheets: { ${entries} } }) });`
+        return `return module.exports; }, meta: () => ({ stylesheets: petSheets() }) }); function petSheets() { return { ${entries} }; } }`
       },
-      intro: 'var module = { exports: {} }; var exports = module.exports;',
+      intro: "var __petStylesheets = typeof petSheets === 'function' ? petSheets() : {}; var module = { exports: {} }; var exports = module.exports;",
     },
   }
 }

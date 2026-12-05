@@ -1,7 +1,7 @@
 {
-  "name": "@linxin666/dsh-pet",
+  "name": "dsh-pet-red",
   "description": "Multi-pet companion plugin for the dsh web GUI: a registry-driven floating pet that reacts to model activity, with per-pet naming, petting/feeding interactions and an affinity score",
-  "version": "0.4.22-red.1",
+  "version": "0.4.22-red.2",
   "publishConfig": {
     "access": "public"
   },
@@ -9,7 +9,7 @@
   "type": "module",
   "packageManager": "pnpm@11.24.0",
   "engines": {
-    "node": "^24.22.3 || >=26.13.1"
+    "node": ">=24.9.0"
   },
   "scripts": {
     "build": "tsc -b && tsdown",
@@ -52,7 +52,7 @@
   "license": "Apache-2.0",
   "dsh": {
     "engines": {
-      "dsh": ">=0.2.3-alpha.3"
+      "dsh": ">=0.2.2-rc.2 <0.2.3-0 || >=0.2.3-alpha.3 <0.2.4-0"
     },
     "bundle": {
       "patch": "./cordis.patch.yml"
@@ -73,9 +73,9 @@
     "clsx": "^2.1.1"
   },
   "peerDependencies": {
-    "@deepseek-ai/dsh": ">=0.2.3-alpha.3",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "@deepseek-ai/dsh": ">=0.2.2-rc.2 <0.2.3-0 || >=0.2.3-alpha.3 <0.2.4-0",
+    "react": "^18.2.0 || ^19.3.1",
+    "react-dom": "^18.2.0 || ^19.3.1"
   },
   "devDependencies": {
     "@deepseek-ai/cordis": "~4.2.0-alpha.2",

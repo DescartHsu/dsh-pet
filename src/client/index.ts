@@ -10,7 +10,7 @@
  * portals into that same root, so the root owns the whole surface and a
  * root-keyed suppressor can hide it as one unit. When the pet is hidden the
  * entry becomes a fixed-position summon button.
- * @module @linxin666/dsh-pet/client
+ * @module dsh-pet-red/client
  */
 
 import type { Context as ClientContext } from '@deepseek-ai/cordis'
@@ -356,10 +356,29 @@ function activeWorkTickMs(store: PetStoreInstance): number | undefined {
   return definition?.gameplay?.work?.tickMs
 }
 
+// Supplied by the bundle wrapper. Source-level consumers use their own CSS loader.
+declare const __petStylesheets: Record<string, { text(): string }> | undefined
+
 export function apply(ctx: ClientContext): void {
+  if (typeof __petStylesheets !== 'undefined') {
+    const modules = ctx.get('modules', false) as { activeRecords?: unknown } | undefined
+    if (typeof modules?.activeRecords !== 'function') {
+      ctx.effect(() => {
+        const tags = Object.entries(__petStylesheets).map(([path, sheet]) => {
+          const tag = document.createElement('style')
+          tag.dataset.plugin = 'dsh-pet-red'
+          tag.dataset.path = path
+          tag.textContent = sheet.text()
+          document.head.appendChild(tag)
+          return tag
+        })
+        return () => { for (const tag of tags) tag.remove() }
+      }, 'pet: legacy document styles')
+    }
+  }
   // Anonymous install heartbeat (docs/telemetry.md): one beat per browser per
   // UTC day, package name only, silent failure.
-  reportDailyHeartbeat([{ name: '@linxin666/dsh-pet' }])
+  reportDailyHeartbeat([{ name: 'dsh-pet-red' }])
 
   ctx.effect(() => {
     try {

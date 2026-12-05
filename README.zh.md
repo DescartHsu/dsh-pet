@@ -5,7 +5,7 @@
 <p align="center">
   <img src="https://img.shields.io/npm/v/@linxin666/dsh-client-ui-pet?style=flat-square" alt="Version">
   &nbsp;
-  <img src="https://img.shields.io/badge/DSH-%3E%3D0.2.3--alpha.3-4c6ef5?style=flat-square&amp;labelColor=454a54" alt="DSH">
+  <img src="https://img.shields.io/badge/DSH-0.2.2_%7C_0.2.3-4c6ef5?style=flat-square&amp;labelColor=454a54" alt="DSH">
   &nbsp;
   <img src="https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square" alt="License">
 </p>
@@ -261,6 +261,8 @@ ctx.effect(() => ctx.pet.registerPanelAction({
 | `whale-girl-refined` | 鲸鱼娘（精致版） | 以鲸鱼娘设计方向为基础，经 AI 辅助二次创作、修复和细节精修的衍生版本 |
 | `whale-girl-red` | 鲸鱼娘（红色） | 精致版的红白配色变体，搭配酒红浮窗和红色按钮；保留全部 57 帧动画、原始节奏和图集透明度 |
 
+红色版支持 DSH 0.2.2（从 rc.2 起）及 0.2.3（从 alpha.3 起）。已在 0.2.2-rc.5 实测宠物列表和红色图集。
+
 ![鲸鱼娘（红色）](assets/whale-red/previews/idle.gif)
 
 <img src="docs/images/whale-red-panel.png" alt="鲸鱼娘（红色）及配套酒红浮窗，使用演示数据" width="440">
@@ -346,7 +348,7 @@ dsh-pet/
 
 ```sh
 ### 从 npm 安装（推荐）
-dsh plugin --profile web add @linxin666/dsh-pet@latest
+dsh plugin --profile web add dsh-pet-red@latest
 
 ### 从仓库安装（开发调试）
 git clone https://github.com/zhu1090093659/dsh-web.git

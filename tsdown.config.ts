@@ -1,7 +1,7 @@
 import { clientBundle } from './shared/tsdown.client.ts'
 import { live2dVendorBundle } from './tsdown.live2d-vendor.ts'
 
-export default clientBundle('@linxin666/dsh-pet', [
+export default clientBundle('dsh-pet-red', [
   'src/index.ts',
 ], {
   companions: [live2dVendorBundle()],

@@ -5,7 +5,7 @@ English | [中文](README.zh.md)
 <p align="center">
   <img src="https://img.shields.io/npm/v/@linxin666/dsh-client-ui-pet?style=flat-square" alt="Version">
   &nbsp;
-  <img src="https://img.shields.io/badge/DSH-%3E%3D0.2.3--alpha.3-4c6ef5?style=flat-square&amp;labelColor=454a54" alt="DSH">
+  <img src="https://img.shields.io/badge/DSH-0.2.2_%7C_0.2.3-4c6ef5?style=flat-square&amp;labelColor=454a54" alt="DSH">
   &nbsp;
   <img src="https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square" alt="License">
 </p>
@@ -261,6 +261,8 @@ Settings > Pet > Status bubbles (`auto` by default, `off` to silence the pet). `
 | `whale-girl-refined` | 鲸鱼娘（精致版） | An AI-assisted derivative with repaired and refined details, based on the whale-girl design direction |
 | `whale-girl-red` | 鲸鱼娘（红色） | Red-and-white recolor of the refined variant with matching burgundy panels and red buttons; preserves all 57 frames, timing and atlas transparency |
 
+The red fork supports DSH 0.2.2 from rc.2 and 0.2.3 from alpha.3. The red pet registry and atlas were tested on the rc.5 host.
+
 ![鲸鱼娘（红色）](assets/whale-red/previews/idle.gif)
 
 <img src="docs/images/whale-red-panel.png" alt="Whale Girl (Red) with matching burgundy controls; demo data" width="440">
@@ -346,7 +348,7 @@ Install the family aggregate package `@linxin666/dsh-web-all` (all plugins and s
 
 ```sh
 ### From npm (recommended)
-dsh plugin --profile web add @linxin666/dsh-pet@latest
+dsh plugin --profile web add dsh-pet-red@latest
 
 ### From the repository (development)
 git clone https://github.com/zhu1090093659/dsh-web.git
